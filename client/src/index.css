@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Warm Parchment Palette ─── */
+  --color-parchment: #faf8f5;
+  --color-parchment-dim: #f3f0ec;
+  --color-surface: #ffffff;
+  --color-surface-hover: #fefdfb;
+
+  --color-ink: #1a1a1a;
+  --color-ink-light: #3d3d3d;
+  --color-ink-muted: #8a8a8a;
+  --color-ink-faint: #b5b0a8;
+  --color-ink-ghost: #d1cdc6;
+
+  --color-border: #e8e4df;
+  --color-border-light: #f0ece7;
+  --color-border-hover: #d4cfc8;
+
+  --color-terra: #c45d3e;
+  --color-terra-hover: #d4724f;
+  --color-terra-dim: #a84d32;
+  --color-terra-ghost: rgba(196, 93, 62, 0.08);
+
+  --color-sage: #3d7a5f;
+  --color-sage-ghost: rgba(61, 122, 95, 0.1);
+  --color-warm-red: #b44a3d;
+  --color-warm-red-ghost: rgba(180, 74, 61, 0.1);
+  --color-amber: #c48a2a;
+  --color-amber-ghost: rgba(196, 138, 42, 0.1);
+
+  /* ─── Typography ─── */
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+
+  /* ─── Animations ─── */
+  --animate-enter: enter 0.4s ease-out both;
+  --animate-enter-up: enterUp 0.5s ease-out both;
+  --animate-pulse-dot: pulseDot 1.4s ease-in-out infinite;
+
+  @keyframes enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes enterUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseDot {
+    0%, 80%, 100% {
+      opacity: 0.25;
+      transform: scale(0.8);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* ─── Staggered animation delays ─── */
+@utility delay-100 { animation-delay: 100ms; }
+@utility delay-200 { animation-delay: 200ms; }
+@utility delay-300 { animation-delay: 300ms; }
+@utility delay-400 { animation-delay: 400ms; }
+@utility delay-500 { animation-delay: 500ms; }
+
+/* ─── Base layer ─── */
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-parchment text-ink font-sans min-h-screen;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    selection {
+      @apply bg-terra-ghost text-terra;
+    }
+  }
+
+  /* Custom scrollbar — minimal */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-parchment;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-ghost rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-faint;
+  }
+
+  /* Input autofill override for light theme */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #1a1a1a !important;
+    caret-color: #1a1a1a;
+  }
+}
